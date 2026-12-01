@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>كاشير بسيط | تطبيق نقاط بيع تجريبي</title>
+<meta name="description" content="نموذج تطبيق كاشير (نقاط بيع) بالعربي: منتجات، سلة، خصم، فاتورة، وتقرير مبيعات. مبني بـ HTML و CSS و JavaScript.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--ink:#0f1b33;--muted:#64748b;--line:#e3e9f3;--blue:#1d4ed8;--blue2:#3b82f6;--soft:#eaf1ff;--green:#16a34a;--red:#dc2626}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'Cairo','Segoe UI',Tahoma,sans-serif;font-size:16px;line-height:1.6}
+button{font-family:inherit;cursor:pointer;border:0}
+.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.top .in{max-width:1280px;margin:auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px}
+.brand i{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--blue),var(--blue2));display:grid;place-items:center;color:#fff;font-style:normal;font-weight:800}
+.tabs{display:flex;gap:6px;background:var(--soft);padding:5px;border-radius:12px}
+.tabs button{background:transparent;padding:7px 20px;border-radius:9px;font-weight:700;color:var(--muted);transition:.25s}
+.tabs button.on{background:#fff;color:var(--blue);box-shadow:0 2px 8px rgba(29,78,216,.12)}
+.app{max-width:1280px;margin:auto;padding:20px;display:grid;grid-template-columns:1fr 390px;gap:20px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.search{width:100%;height:46px;border:1px solid var(--line);border-radius:12px;padding:0 16px;font:inherit;background:var(--bg);margin-bottom:14px}
+.search:focus{outline:2px solid var(--blue2);background:#fff}
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.cat{padding:6px 18px;border-radius:999px;background:var(--bg);color:var(--muted);font-weight:700;font-size:14.5px;border:1px solid var(--line);transition:.2s}
+.cat.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center;transition:.2s;display:flex;flex-direction:column;gap:6px;align-items:center}
+.item:hover{border-color:var(--blue2);transform:translateY(-3px);box-shadow:0 10px 24px -14px rgba(29,78,216,.5)}
+.item .em{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:24px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--h1),var(--h2))}
+.item b{font-size:15px}.item span{color:var(--blue);font-weight:800}
+.item small{color:var(--muted);font-size:12.5px}
+.cart h3{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.cart h3 button{background:none;color:var(--red);font-weight:700;font-size:14px}
+.lines{min-height:150px;max-height:330px;overflow:auto;display:grid;gap:8px;align-content:start}
+.empty{color:var(--muted);text-align:center;padding:40px 0}
+.line{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:9px 12px;background:var(--bg);border-radius:12px}
+.line b{font-size:14.5px;display:block}.line small{color:var(--muted)}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:28px;height:28px;border-radius:8px;background:#fff;border:1px solid var(--line);font-weight:800}
+.qty button:hover{background:var(--soft)}
+.tot{border-top:1px dashed var(--line);margin-top:14px;padding-top:14px;display:grid;gap:8px}
+.r{display:flex;justify-content:space-between}
+.r.big{font-size:22px;font-weight:800;color:var(--blue)}
+.disc{display:flex;gap:8px}
+.disc select,.disc input{height:40px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font:inherit;background:#fff;width:100%}
+.pay{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.pay button{padding:9px 0;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-weight:700;font-size:14px}
+.pay button.on{background:var(--soft);border-color:var(--blue);color:var(--blue)}
+.go{width:100%;height:52px;border-radius:14px;background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;font-weight:800;font-size:18px;transition:.25s}
+.go:hover{box-shadow:0 12px 26px -12px rgba(29,78,216,.7);transform:translateY(-2px)}
+.go:disabled{background:#cbd5e1;box-shadow:none;transform:none;cursor:not-allowed}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.stat span{color:var(--muted);font-size:14px}.stat b{display:block;font-size:26px;color:var(--blue)}
+.rep{max-width:1280px;margin:auto;padding:20px;display:none}
+.rep.on{display:block}
+.two{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{padding:10px 8px;text-align:right;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600}
+.modal{position:fixed;inset:0;background:rgba(15,27,51,.55);display:none;place-items:center;z-index:30;padding:16px}
+.modal.on{display:grid}
+.rc{background:#fff;border-radius:18px;padding:26px;width:min(380px,100%);animation:up .5s cubic-bezier(.22,.61,.36,1)}
+@keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.rc h3{text-align:center;margin-bottom:2px}.rc .c{text-align:center;color:var(--muted);font-size:13.5px;margin-bottom:14px}
+.rc hr{border:0;border-top:1px dashed var(--line);margin:10px 0}
+.ok{width:54px;height:54px;border-radius:50%;background:#dcfce7;color:var(--green);display:grid;place-items:center;font-size:28px;margin:0 auto 10px}
+.close{width:100%;height:46px;border-radius:12px;background:var(--ink);color:#fff;font-weight:700;margin-top:14px}
+footer{text-align:center;color:var(--muted);font-size:13.5px;padding:18px}
+@media(max-width:980px){.app{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.top .in{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<div class="top"><div class="in">
+  <div class="brand"><i>ك</i>كاشير بسيط</div>
+  <div class="tabs"><button class="on" data-v="sell">البيع</button><button data-v="rep">التقارير</button></div>
+</div></div>
+
+<main id="sell" class="app">
+  <section class="panel">
+    <input class="search" id="q" placeholder="ابحث عن منتج...">
+    <div class="cats" id="cats"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+  <aside class="panel cart">
+    <h3>الفاتورة الحالية <button id="clr">مسح الكل</button></h3>
+    <div class="lines" id="lines"></div>
+    <div class="tot">
+      <div class="disc"><select id="dt"><option value="p">خصم %</option><option value="v">خصم بالجنيه</option></select><input id="dv" type="number" min="0" value="0" inputmode="decimal"></div>
+      <div class="r"><span>المجموع</span><b id="sub">0</b></div>
+      <div class="r"><span>الخصم</span><b id="dsc">0</b></div>
+      <div class="r"><span>ضريبة ١٤٪</span><b id="tax">0</b></div>
+      <div class="r big"><span>الإجمالي</span><span id="total">0 ج</span></div>
+    </div>
+    <div class="pay" id="pay"><button class="on" data-p="كاش">كاش</button><button data-p="فيزا">فيزا</button><button data-p="انستاباي">انستاباي</button></div>
+    <button class="go" id="go" disabled>إتمام البيع</button>
+  </aside>
+</main>
+
+<section id="rep" class="rep">
+  <div class="stats">
+    <div class="stat"><span>مبيعات اليوم</span><b id="s1">0</b></div>
+    <div class="stat"><span>عدد الفواتير</span><b id="s2">0</b></div>
+    <div class="stat"><span>متوسط الفاتورة</span><b id="s3">0</b></div>
+    <div class="stat"><span>الأكثر مبيعا</span><b id="s4" style="font-size:20px">-</b></div>
+  </div>
+  <div class="two">
+    <div class="panel"><h3 style="margin-bottom:10px">المبيعات بالساعة</h3><svg id="chart" viewBox="0 0 520 200" width="100%"></svg></div>
+    <div class="panel"><h3 style="margin-bottom:10px">آخر الفواتير</h3><table><thead><tr><th>#</th><th>الوقت</th><th>الدفع</th><th>الإجمالي</th></tr></thead><tbody id="hist"></tbody></table></div>
+  </div>
+</section>
+
+<div class="modal" id="m"><div class="rc" id="rc"></div></div>
+<footer>تطبيق تجريبي بالكامل داخل المتصفح، البيانات محفوظة على جهازك فقط. صُمم بواسطة محمد الصيفي.</footer>
+
+<script>
+const P=[
+{id:1,n:'إسبريسو',p:40,c:'مشروبات',e:'☕'},{id:2,n:'كابتشينو',p:55,c:'مشروبات',e:'🥛'},{id:3,n:'شاي',p:25,c:'مشروبات',e:'🍵'},{id:4,n:'عصير برتقال',p:45,c:'مشروبات',e:'🍊'},
+{id:5,n:'كرواسون',p:35,c:'مخبوزات',e:'🥐'},{id:6,n:'كيكة شوكولاتة',p:60,c:'حلويات',e:'🍰'},{id:7,n:'دونات',p:30,c:'حلويات',e:'🍩'},{id:8,n:'ساندوتش جبنة',p:50,c:'مخبوزات',e:'🥪'},
+{id:9,n:'مياه معدنية',p:10,c:'مشروبات',e:'💧'},{id:10,n:'كوكيز',p:20,c:'حلويات',e:'🍪'},{id:11,n:'بيتزا قطعة',p:45,c:'مخبوزات',e:'🍕'},{id:12,n:'آيس كريم',p:35,c:'حلويات',e:'🍦'}];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const hue=c=>({'مشروبات':'--h1:#1d4ed8;--h2:#60a5fa','مخبوزات':'--h1:#d97706;--h2:#fbbf24','حلويات':'--h1:#be185d;--h2:#f472b6'}[c]);
+const f=n=>(Math.round(n*100)/100).toLocaleString('ar-EG');
+let cart={},cat='الكل',pay='كاش',sales=JSON.parse(localStorage.getItem('pos_sales')||'null');
+if(!sales){const now=new Date();sales=[];[[9,2,90,'كاش'],[10,3,145,'فيزا'],[11,1,55,'كاش'],[12,4,260,'انستاباي'],[13,2,120,'كاش'],[14,3,200,'فيزا']].forEach(([h,k,t,m],i)=>{const d=new Date(now);d.setHours(h,15,0,0);sales.push({no:i+1,t:d.getTime(),total:t,pay:m,items:[{n:'إسبريسو',q:k}]})});save()}
+function save(){localStorage.setItem('pos_sales',JSON.stringify(sales))}
+function cats(){const cs=['الكل',...new Set(P.map(x=>x.c))];$('#cats').innerHTML=cs.map(c=>`<button class="cat ${c===cat?'on':''}" data-c="${c}">${c}</button>`).join('')}
+function grid(){const q=$('#q').value.trim();$('#grid').innerHTML=P.filter(x=>(cat==='الكل'||x.c===cat)&&x.n.includes(q)).map(x=>`<button class="item" data-i="${x.id}"><div class="em" style="${hue(x.c)}">${x.n[0]}</div><b>${x.n}</b><span>${f(x.p)} ج</span><small>${x.c}</small></button>`).join('')}
+function calc(){let s=0;for(const id in cart)s+=cart[id]*P.find(x=>x.id==id).p;let d=+$('#dv').value||0;d=$('#dt').value==='p'?s*Math.min(d,100)/100:Math.min(d,s);const base=s-d,tax=base*.14;return{s,d,tax,total:base+tax}}
+function render(){const ids=Object.keys(cart);$('#lines').innerHTML=ids.length?ids.map(id=>{const x=P.find(p=>p.id==id);return`<div class="line"><div><b>${x.n}</b><small>${f(x.p)} ج</small></div><div class="qty"><button data-m="${id}">−</button><b>${cart[id]}</b><button data-a="${id}">+</button></div><b>${f(x.p*cart[id])}</b></div>`}).join(''):'<div class="empty">اختار منتجات من القائمة</div>';
+ const c=calc();$('#sub').textContent=f(c.s);$('#dsc').textContent=f(c.d);$('#tax').textContent=f(c.tax);$('#total').textContent=f(c.total)+' ج';$('#go').disabled=!ids.length}
+function report(){const t=sales.reduce((a,b)=>a+b.total,0);$('#s1').textContent=f(t)+' ج';$('#s2').textContent=sales.length;$('#s3').textContent=f(sales.length?t/sales.length:0)+' ج';
+ const cnt={};sales.forEach(s=>s.items.forEach(i=>cnt[i.n]=(cnt[i.n]||0)+i.q));const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];$('#s4').textContent=top?top[0]:'-';
+ const hrs={};for(let h=9;h<=22;h++)hrs[h]=0;sales.forEach(s=>{const h=new Date(s.t).getHours();hrs[h]=(hrs[h]||0)+s.total});const mx=Math.max(1,...Object.values(hrs));
+ $('#chart').innerHTML=Object.entries(hrs).map(([h,v],i)=>{const bh=v/mx*150,x=10+i*36;return`<rect x="${x}" y="${170-bh}" width="24" height="${bh}" rx="6" fill="${v?'#3b82f6':'#e3e9f3'}"/><text x="${x+12}" y="190" font-size="10" text-anchor="middle" fill="#64748b">${h}</text>`}).join('');
+ $('#hist').innerHTML=[...sales].reverse().slice(0,8).map(s=>`<tr><td>${s.no}</td><td>${new Date(s.t).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})}</td><td>${s.pay}</td><td><b>${f(s.total)}</b></td></tr>`).join('')}
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.c){cat=t.dataset.c;cats();grid()}
+ else if(t.dataset.i){cart[t.dataset.i]=(cart[t.dataset.i]||0)+1;render()}
+ else if(t.dataset.a){cart[t.dataset.a]++;render()}
+ else if(t.dataset.m){if(--cart[t.dataset.m]<=0)delete cart[t.dataset.m];render()}
+ else if(t.dataset.p){pay=t.dataset.p;$$('#pay button').forEach(b=>b.classList.toggle('on',b===t))}
+ else if(t.dataset.v){$$('.tabs button').forEach(b=>b.classList.toggle('on',b===t));$('#sell').style.display=t.dataset.v==='sell'?'grid':'none';$('#rep').classList.toggle('on',t.dataset.v==='rep');report()}
+ else if(t.id==='clr'){cart={};render()}
+ else if(t.id==='go'){const c=calc(),no=sales.length+1,items=Object.keys(cart).map(id=>({n:P.find(p=>p.id==id).n,q:cart[id],p:P.find(p=>p.id==id).p}));
+  sales.push({no,t:Date.now(),total:c.total,pay,items});save();
+  $('#rc').innerHTML=`<div class="ok">✓</div><h3>كاشير بسيط</h3><div class="c">فاتورة رقم ${no} · ${new Date().toLocaleString('ar-EG')}</div><hr>${items.map(i=>`<div class="r"><span>${i.n} × ${i.q}</span><b>${f(i.p*i.q)}</b></div>`).join('')}<hr><div class="r"><span>الخصم</span><b>${f(c.d)}</b></div><div class="r"><span>ضريبة ١٤٪</span><b>${f(c.tax)}</b></div><div class="r big"><span>الإجمالي</span><span>${f(c.total)} ج</span></div><div class="c" style="margin-top:8px">الدفع: ${pay}</div><button class="close" id="cl">تمام</button>`;
+  $('#m').classList.add('on');cart={};render()}
+ else if(t.id==='cl'){$('#m').classList.remove('on')}});
+$('#q').addEventListener('input',grid);$('#dt').addEventListener('change',render);$('#dv').addEventListener('input',render);
+cats();grid();render();
+</script>
+</body>
+</html>
